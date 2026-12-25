@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b73">
+<meta name="description" content="Harsh Academy - Class 9 और 10 के Science और Maths Notes व MCQ Tests">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Harsh Academy</title>
+<style>
+:root{--navy:#173b73;--blue:#2563eb;--bg:#f3f6fb;--ink:#172033;--muted:#667085;--line:#e5eaf2;--white:#fff;--gold:#ffcf56}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,#173b73,#2563eb);color:#fff;padding:24px 18px 26px;border-radius:0 0 24px 24px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:800;font-size:23px;letter-spacing:.2px}.tag{font-size:12px;opacity:.85;margin-top:5px}
+main{max-width:760px;margin:auto;padding:18px 15px 40px}.welcome{font-size:14px;opacity:.9;margin-top:20px}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:19px;margin:22px 0 12px}h3{font-size:16px;margin:0 0 7px}
+.sub{color:var(--muted);font-size:13px;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 5px 16px #18365c0a}
+.class-card{min-height:128px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+.class-no{font-size:27px;font-weight:800;color:var(--navy)}.pill{display:inline-block;background:#edf3ff;color:#1d4ed8;padding:6px 10px;border-radius:99px;font-size:12px;font-weight:700}
+button{border:0;border-radius:12px;padding:12px 15px;background:var(--blue);color:white;font-weight:700;font-size:14px;cursor:pointer}
+button.secondary{background:#edf3ff;color:#1d4ed8}button.light{background:#f1f3f7;color:#344054}button.danger{background:#fff0f0;color:#b42318}
+button:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.subject{cursor:pointer;min-height:100px}.subject .emoji{font-size:25px;margin-bottom:9px}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.hidden{display:none!important}.back{background:transparent;color:#fff;padding:7px 0;font-size:14px}
+.list-item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.list-item:last-child{border-bottom:0}.file-name{font-weight:700;font-size:14px;overflow-wrap:anywhere}.small{font-size:12px;color:var(--muted);margin-top:4px}
+input,select,textarea{width:100%;border:1px solid #d8dfeb;border-radius:11px;padding:12px;font:inherit;background:white;color:var(--ink);margin:6px 0 12px}
+label{font-size:13px;font-weight:700}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:13px 0}
+.option{display:block;width:100%;text-align:left;margin:9px 0;background:#f4f7fc;color:#172033;border:1px solid #e2e8f0}
+.option.selected{border-color:#2563eb;background:#eaf1ff}.option.correct{border-color:#16a34a;background:#ecfdf3}
+.notice{background:#fff8e6;border:1px solid #ffe3a3;padding:12px;border-radius:12px;color:#704b00;font-size:13px;line-height:1.5}
+footer{text-align:center;color:#98a2b3;font-size:12px;padding:20px}
+#adminBadge{font-size:11px;color:#dbeafe}
+a{color:#1d4ed8}
+@media(min-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.class-card{min-height:150px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div><div class="brand">Harsh Academy</div><div class="tag">Learn • Practice • Improve</div></div>
+    <button class="secondary" id="adminBtn" style="background:#ffffff;color:#173b73">Admin</button>
+  </div>
+  <div class="welcome" id="headerSub">Class 9 और 10 के लिए Science & Maths</div>
+</header>
+<main>
+  <section id="home">
+    <h1>अपनी कक्षा चुनें</h1><div class="sub">पढ़ाई शुरू करने के लिए Class 9 या Class 10 चुनें।</div>
+    <div class="grid" style="margin-top:16px">
+      <div class="card class-card" data-class="9"><div><span class="pill">SCIENCE + MATHS</span><div class="class-no">Class 9</div></div><div class="sub">Notes और MCQ Test →</div></div>
+      <div class="card class-card" data-class="10"><div><span class="pill">SCIENCE + MATHS</span><div class="class-no">Class 10</div></div><div class="sub">Notes और MCQ Test →</div></div>
+    </div>
+    <div class="notice" style="margin-top:18px">यह शुरुआती ऐप वर्जन है। अभी इस डिवाइस पर जो Notes या Questions जोड़े जाएँगे, वे इसी डिवाइस के ब्राउज़र में सेव होंगे। सभी विद्यार्थियों के बीच साझा करने के लिए ऑनलाइन डेटाबेस जोड़ना बाकी है।</div>
+  </section>
+
+  <section id="subjects" class="hidden">
+    <button class="back" id="backHome">← कक्षा चुनें</button>
+    <h1 id="classTitle">Class 9</h1><div class="sub">अपना विषय चुनें।</div>
+    <div class="grid" style="margin-top:15px">
+      <div class="card subject" data-subject="Science"><div class="emoji">🔬</div><h3>Science</h3><div class="sub">Notes और MCQ Test</div></div>
+      <div class="card subject" data-subject="Maths"><div class="emoji">📐</div><h3>Maths</h3><div class="sub">Notes और MCQ Test</div></div>
+    </div>
+  </section>
+
+  <section id="subjectPage" class="hidden">
+    <button class="back" id="backSubjects">← विषय चुनें</button>
+    <h1 id="subjectTitle">Science</h1><div class="sub" id="subjectSubtitle"></div>
+    <div class="grid" style="margin-top:16px">
+      <div class="card subject" id="notesCard"><div class="emoji">📚</div><h3>Notes</h3><div class="sub">PDF और फोटो देखें</div></div>
+      <div class="card subject" id="quizCard"><div class="emoji">📝</div><h3>MCQ Test</h3><div class="sub">चार विकल्पों वाला टेस्ट</div></div>
+    </div>
+  </section>
+
+  <section id="notesPage" class="hidden">
+    <button class="back" id="backSubjectFromNotes">← वापस</button>
+    <h1>Notes</h1><div class="sub" id="notesContext"></div>
+    <div id="notesList" class="panel"></div>
+  </section>
+
+  <section id="quizPage" class="hidden">
+    <button class="back" id="backSubjectFromQuiz">← वापस</button>
+    <h1>MCQ Test</h1><div class="sub" id="quizContext"></div>
+    <div id="quizArea" class="panel"></div>
+  </section>
+
+  <section id="adminPage" class="hidden">
+    <button class="back" id="backAdmin">← वापस</button>
+    <h1>Admin Panel</h1>
+    <div class="notice">डेमो सुरक्षा: Admin PIN केवल इस ब्राउज़र में सेट है। इसे सार्वजनिक वेबसाइट पर सुरक्षित लॉगिन न समझें। ऑनलाइन उपयोग से पहले असली Admin Authentication जोड़ना जरूरी है।</div>
+    <div class="panel">
+      <h3>Notes जोड़ें</h3>
+      <label>कक्षा</label><select id="noteClass"><option value="9">Class 9</option><option value="10">Class 10</option></select>
+      <label>विषय</label><select id="noteSubject"><option>Science</option><option>Maths</option></select>
+      <label>Notes का नाम</label><input id="noteTitle" placeholder="जैसे: Chapter 1 - Matter">
+      <label>PDF या फोटो चुनें</label><input id="noteFile" type="file" accept="application/pdf,image/*">
+      <button id="saveNote">Notes सेव करें</button>
+    </div>
+    <div class="panel">
+      <h3>MCQ Question जोड़ें</h3>
+      <label>कक्षा</label><select id="qClass"><option value="9">Class 9</option><option value="10">Class 10</option></select>
+      <label>विषय</label><select id="qSubject"><option>Science</option><option>Maths</option></select>
+      <label>प्रश्न</label><textarea id="qText" rows="2" placeholder="अपना प्रश्न लिखें"></textarea>
+      <label>विकल्प A</label><input id="opt0" placeholder="पहला विकल्प">
+      <label>विकल्प B</label><input id="opt1" placeholder="दूसरा विकल्प">
+      <label>विकल्प C</label><input id="opt2" placeholder="तीसरा विकल्प">
+      <label>विकल्प D</label><input id="opt3" placeholder="चौथा विकल्प">
+      <label>सही उत्तर</label><select id="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+      <button id="saveQuestion">Question सेव करें</button>
+    </div>
+    <div class="panel"><h3>इस डिवाइस पर सेव किया हुआ डेटा</h3><div class="sub" id="adminCounts"></div><button class="danger" id="clearData" style="margin-top:12px">इस डिवाइस का पूरा डेटा मिटाएँ</button></div>
+  </section>
+</main>
+<footer>Harsh Academy • Class 9 & 10</footer>
+<script>
+const $=id=>document.getElementById(id);
+const DB_NAME='HarshAcademyDB', STORE='files';
+let db, currentClass='9', currentSubject='Science', quizQuestions=[], quizIndex=0, answers=[];
+const stateKey='harshAcademyDataV1';
+let state=JSON.parse(localStorage.getItem(stateKey)||'{"notes":[],"questions":[]}');
+function persist(){localStorage.setItem(stateKey,JSON.stringify(state));}
+function show(id){['home','subjects','subjectPage','notesPage','quizPage','adminPage'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
+function openClass(c){currentClass=c;$('classTitle').textContent='Class '+c;show('subjects');}
+function openSubject(s){currentSubject=s;$('subjectTitle').textContent=s;$('subjectSubtitle').textContent='Class '+currentClass+' • '+s;show('subjectPage');}
+function context(){return 'Class '+currentClass+' • '+currentSubject;}
+document.querySelectorAll('[data-class]').forEach(el=>el.onclick=()=>openClass(el.dataset.class));
+document.querySelectorAll('[data-subject]').forEach(el=>el.onclick=()=>openSubject(el.dataset.subject));
+$('backHome').onclick=()=>show('home');$('backSubjects').onclick=()=>show('subjects');
+$('notesCard').onclick=()=>renderNotes();$('quizCard').onclick=()=>startQuiz();
+$('backSubjectFromNotes').onclick=()=>show('subjectPage');$('backSubjectFromQuiz').onclick=()=>show('subjectPage');
+$('adminBtn').onclick=()=>{const pin=prompt('Demo Admin PIN डालें (default: 1234)');if(pin==='1234'){renderAdmin();show('adminPage')}else if(pin!==null)alert('गलत PIN');};
+$('backAdmin').onclick=()=>show('home');
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});r.onsuccess=()=>{db=r.result;resolve()};r.onerror=()=>reject(r.error)})}
+function putFile(obj){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(obj);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+function getFile(id){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).get(id);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function deleteFile(id){return new Promise(resolve=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(id);tx.oncomplete=resolve})}
+async function renderNotes(){
+ $('notesContext').textContent=context();const list=$('notesList');list.innerHTML='';
+ const items=state.notes.filter(n=>n.cls===currentClass&&n.subject===currentSubject);
+ if(!items.length){list.innerHTML='<div class="sub">अभी इस विषय के Notes नहीं जोड़े गए हैं।</div>';show('notesPage');return;}
+ for(const n of items){const row=document.createElement('div');row.className='list-item';const info=document.createElement('div');const name=document.createElement('div');name.className='file-name';name.textContent=n.title;const meta=document.createElement('div');meta.className='small';meta.textContent=n.type+' • '+n.size;info.append(name,meta);const btn=document.createElement('button');btn.className='secondary';btn.textContent='खोलें';btn.onclick=async()=>{const f=await getFile(n.id);if(!f){alert('फाइल नहीं मिली');return;}const url=URL.createObjectURL(f.blob);window.open(url,'_blank');setTimeout(()=>URL.revokeObjectURL(url),60000)};row.append(info,btn);list.append(row);}
+ show('notesPage');
+}
+$('saveNote').onclick=async()=>{
+ const file=$('noteFile').files[0],title=$('noteTitle').value.trim();
+ if(!file||!title){alert('Notes का नाम और PDF/फोटो चुनें।');return;}
+ if(file.size>15*1024*1024){alert('फाइल 15 MB से छोटी रखें।');return;}
+ const id='f'+Date.now();await putFile({id,blob:file});
+ state.notes.push({id,cls:$('noteClass').value,subject:$('noteSubject').value,title,type:file.type==='application/pdf'?'PDF':'Image',size:(file.size/1024/1024).toFixed(2)+' MB'});
+ persist();$('noteTitle').value='';$('noteFile').value='';renderAdmin();alert('इस डिवाइस पर Notes सेव हो गए।');
+};
+$('saveQuestion').onclick=()=>{
+ const q=$('qText').value.trim(),opts=[0,1,2,3].map(i=>$('opt'+i).value.trim());
+ if(!q||opts.some(x=>!x)){alert('प्रश्न और चारों विकल्प भरें।');return;}
+ state.questions.push({id:'q'+Date.now(),cls:$('qClass').value,subject:$('qSubject').value,q,opts,correct:Number($('correct').value)});
+ persist();$('qText').value='';opts.forEach((_,i)=>$('opt'+i).value='');renderAdmin();alert('Question सेव हो गया।');
+};
+function renderAdmin(){$('adminCounts').textContent=state.notes.length+' Notes • '+state.questions.length+' Questions (केवल इस डिवाइस पर)';}
+function startQuiz(){
+ quizQuestions=state.questions.filter(q=>q.cls===currentClass&&q.subject===currentSubject);
+ $('quizContext').textContent=context();
+ if(!quizQuestions.length){$('quizArea').innerHTML='<div class="sub">अभी इस विषय के लिए MCQ नहीं जोड़े गए हैं। Admin Panel से प्रश्न जोड़ें।</div>';show('quizPage');return;}
+ quizIndex=0;answers=[];show('quizPage');renderQuestion();
+}
+function renderQuestion(){
+ const q=quizQuestions[quizIndex],area=$('quizArea');area.innerHTML='';
+ const count=document.createElement('div');count.className='small';count.textContent='प्रश्न '+(quizIndex+1)+' / '+quizQuestions.length;
+ const title=document.createElement('h3');title.textContent=q.q;title.style.marginTop='12px';area.append(count,title);
+ q.opts.forEach((opt,i)=>{const b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+opt;b.onclick=()=>{answers[quizIndex]=i;[...area.querySelectorAll('.option')].forEach(x=>x.classList.remove('selected'));b.classList.add('selected');next.disabled=false};area.append(b)});
+ const next=document.createElement('button');next.textContent=quizIndex===quizQuestions.length-1?'Result देखें':'अगला प्रश्न';next.disabled=true;next.style.marginTop='12px';next.onclick=()=>{if(answers[quizIndex]===undefined)return;quizIndex++;if(quizIndex<quizQuestions.length)renderQuestion();else showResult()};area.append(next);
+}
+function showResult(){const score=quizQuestions.reduce((a,q,i)=>a+(answers[i]===q.correct?1:0),0);const area=$('quizArea');area.innerHTML='<h2>आपका Result</h2><div style="font-size:34px;font-weight:800;color:#173b73">'+score+' / '+quizQuestions.length+'</div><p class="sub">सही उत्तर: '+score+' • गलत/छूटे: '+(quizQuestions.length-score)+'</p>';const again=document.createElement('button');again.textContent='फिर से टेस्ट दें';again.onclick=startQuiz;area.append(again);}
+$('clearData').onclick=async()=>{if(!confirm('क्या इस डिवाइस के सभी Notes और Questions मिटाने हैं?'))return;for(const n of state.notes)await deleteFile(n.id);state={notes:[],questions:[]};persist();renderAdmin();};
+openDB().catch(()=>console.warn('IndexedDB unavailable'));
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
